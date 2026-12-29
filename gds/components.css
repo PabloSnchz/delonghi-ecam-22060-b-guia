@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Gato Design System (GDS) — componentes v1.1.0 (subconjunto usado en esta guía)
+   Copiado de PabloSnchz/gw2-factory-dashboard/gds/components.css sin cambios de
+   reglas; solo se quitaron los componentes que esta web no usa (voz, stepper,
+   métrica, tabla, diálogo, timeline, opción). Solo tokens semánticos: nunca
+   primitivos ni valores hex. Excepción única: 1px en .gds-visually-hidden.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- base */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body.gds {
+  margin: 0;
+  background: var(--gds-color-bg);
+  color: var(--gds-color-text-primary);
+  font: var(--gds-font-body-1);
+}
+.gds h1, .gds h2, .gds h3, .gds h4, .gds p { margin: 0; }
+.gds a { color: var(--gds-color-text-link); text-underline-offset: var(--gds-space-optical); }
+.gds a:hover { text-decoration-thickness: var(--gds-border-width-strong); }
+.gds code { font: var(--gds-font-code); background: var(--gds-color-surface-2); color: var(--gds-color-text-secondary); padding: 0 var(--gds-space-1); border-radius: var(--gds-radius-sm); }
+
+.gds :focus-visible {
+  outline: var(--gds-focus-width) solid var(--gds-color-focus);
+  outline-offset: var(--gds-focus-offset);
+}
+
+.gds-visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.gds-skip {
+  position: absolute; left: var(--gds-space-2); top: calc(-1 * var(--gds-space-8));
+  z-index: var(--gds-z-overlay); padding: var(--gds-space-2) var(--gds-space-4);
+  background: var(--gds-color-fill-primary); color: var(--gds-color-text-on-primary);
+  border-radius: var(--gds-radius-md); font: var(--gds-font-label-1);
+}
+.gds-skip:focus { top: var(--gds-space-2); }
+
+/* ---------------------------------------------------------------- tipografía */
+.gds-headline-1 { font: var(--gds-font-headline-1); letter-spacing: -0.01em; }
+.gds-headline-2 { font: var(--gds-font-headline-2); letter-spacing: -0.005em; }
+.gds-title-1 { font: var(--gds-font-title-1); }
+.gds-title-2 { font: var(--gds-font-title-2); }
+.gds-body-1 { font: var(--gds-font-body-1); }
+.gds-body-2 { font: var(--gds-font-body-2); }
+.gds-label-1 { font: var(--gds-font-label-1); }
+.gds-label-2 { font: var(--gds-font-label-2); letter-spacing: var(--gds-tracking-label-2); text-transform: uppercase; }
+.gds-caption { font: var(--gds-font-caption); }
+.gds-text-secondary { color: var(--gds-color-text-secondary); }
+.gds-text-muted { color: var(--gds-color-text-muted); }
+.gds-measure { max-width: var(--gds-measure); }
+
+/* ---------------------------------------------------------------- ícono */
+.gds-icon { width: var(--gds-size-icon-md); height: var(--gds-size-icon-md); flex: none; vertical-align: -0.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------------------------------------------------------------- botón */
+.gds-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--gds-space-2);
+  min-height: var(--gds-button-height); padding: 0 var(--gds-space-4);
+  border: var(--gds-border-width) solid transparent; border-radius: var(--gds-radius-md);
+  font: var(--gds-font-label-1); text-decoration: none; cursor: pointer;
+  transition: background-color var(--gds-motion-fast), border-color var(--gds-motion-fast);
+}
+.gds-button:disabled, .gds-button[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+.gds-button--primary { background: var(--gds-color-fill-primary); color: var(--gds-color-text-on-primary); }
+.gds-button--primary:hover:not(:disabled) { background: var(--gds-color-fill-primary-hover); }
+.gds-button--primary:active:not(:disabled) { background: var(--gds-color-fill-primary-pressed); }
+.gds-button--secondary { background: var(--gds-color-fill-neutral); color: var(--gds-color-text-primary); border-color: var(--gds-color-border-control); }
+.gds-button--secondary:hover:not(:disabled) { background: var(--gds-color-fill-neutral-hover); }
+.gds-button--ghost { background: transparent; color: var(--gds-color-text-secondary); }
+.gds-button--ghost:hover:not(:disabled) { background: var(--gds-color-fill-neutral); color: var(--gds-color-text-primary); }
+.gds-button--sm { min-height: var(--gds-button-height-sm); padding: 0 var(--gds-space-3); font: var(--gds-font-body-2); }
+.gds a.gds-button { text-decoration: none; }
+.gds a.gds-button--primary { color: var(--gds-color-text-on-primary); }
+.gds a.gds-button--secondary { color: var(--gds-color-text-primary); }
+
+/* ---------------------------------------------------------------- estado (badge) */
+.gds-status {
+  display: inline-flex; align-items: center; gap: var(--gds-space-1);
+  padding: var(--gds-space-optical) var(--gds-space-2); border-radius: var(--gds-radius-full);
+  font: var(--gds-font-label-2); letter-spacing: var(--gds-tracking-label-2); text-transform: uppercase;
+  background: var(--gds-color-fill-neutral); color: var(--gds-color-text-secondary);
+  border: var(--gds-border-width) solid var(--gds-color-border-default); white-space: nowrap;
+}
+.gds-status .gds-icon { width: var(--gds-size-icon-sm); height: var(--gds-size-icon-sm); }
+.gds-status--warning { background: var(--gds-color-tint-warning); color: var(--gds-color-text-warning); border-color: transparent; }
+.gds-status--accent  { background: var(--gds-color-tint-primary); color: var(--gds-color-text-accent);  border-color: transparent; }
+
+/* ---------------------------------------------------------------- tarjeta */
+.gds-card {
+  background: var(--gds-color-surface-1);
+  border: var(--gds-border-width) solid var(--gds-color-border-default);
+  border-radius: var(--gds-radius-lg);
+  padding: var(--gds-card-padding);
+  min-width: 0;
+}
+.gds-card--inset { background: var(--gds-color-surface-2); border-color: transparent; padding: var(--gds-space-4); border-radius: var(--gds-radius-md); }
+.gds-card--accent { border-color: var(--gds-color-border-accent); box-shadow: var(--gds-glow-arcane); }
+a.gds-card { display: block; color: inherit; text-decoration: none; transition: border-color var(--gds-motion-fast); }
+a.gds-card:hover { border-color: var(--gds-color-border-accent); }
+.gds-card__header { display: flex; align-items: center; justify-content: space-between; gap: var(--gds-space-3); margin-bottom: var(--gds-space-4); }
+
+/* ---------------------------------------------------------------- aviso (callout) */
+.gds-callout {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--gds-space-3); align-items: start;
+  padding: var(--gds-space-3) var(--gds-space-4); border-radius: var(--gds-radius-md);
+  background: var(--gds-color-surface-2); border-left: var(--gds-border-width-thick) solid var(--gds-color-border-default);
+}
+.gds-callout--warning { border-left-color: var(--gds-color-border-warning); }
+.gds-callout--warning > .gds-icon { color: var(--gds-color-icon-warning); }
+.gds-callout--danger { border-left-color: var(--gds-color-border-danger); }
+.gds-callout--danger > .gds-icon { color: var(--gds-color-icon-danger); }
+.gds-callout--info { border-left-color: var(--gds-color-border-info); }
+.gds-callout--info > .gds-icon { color: var(--gds-color-icon-info); }
+.gds-callout--accent { border-left-color: var(--gds-color-border-accent); }
+.gds-callout--accent > .gds-icon { color: var(--gds-color-icon-accent); }
+.gds-callout__title { font: var(--gds-font-title-2); }
+.gds-callout__body { font: var(--gds-font-body-2); color: var(--gds-color-text-secondary); margin-top: var(--gds-space-1); }
+
+/* ---------------------------------------------------------------- pestañas */
+.gds-tabs { display: flex; flex-wrap: wrap; gap: var(--gds-space-1); border-bottom: var(--gds-border-width) solid var(--gds-color-border-subtle); }
+.gds-tab {
+  display: inline-flex; align-items: center; gap: var(--gds-space-2); min-height: var(--gds-target-min);
+  padding: 0 var(--gds-space-4); color: var(--gds-color-text-secondary); text-decoration: none;
+  font: var(--gds-font-label-1); border-bottom: var(--gds-border-width-strong) solid transparent; margin-bottom: calc(-1 * var(--gds-border-width));
+}
+
+/* ---------------------------------------------------------------- lista */
+.gds-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gds-space-2); }
+.gds-list__item { display: grid; grid-template-columns: auto 1fr; gap: var(--gds-space-1) var(--gds-space-3); align-items: start; padding: var(--gds-space-3); border-radius: var(--gds-radius-md); background: var(--gds-color-surface-2); }
+.gds-list__item > .gds-icon { margin-top: var(--gds-space-optical); }
+
+/* ---------------------------------------------------------------- campos */
+.gds-field { display: grid; gap: var(--gds-space-1); }
+.gds-field__label { font: var(--gds-font-label-1); }
+.gds-field__hint { font: var(--gds-font-caption); color: var(--gds-color-text-muted); }
+.gds-input, .gds-select, .gds-textarea {
+  width: 100%; min-height: var(--gds-target-min); padding: var(--gds-space-2) var(--gds-space-3);
+  background: var(--gds-color-surface-2); color: var(--gds-color-text-primary);
+  border: var(--gds-border-width) solid var(--gds-color-border-control); border-radius: var(--gds-radius-md);
+  font: var(--gds-font-body-2);
+}
+.gds-textarea { min-height: var(--gds-textarea-min); resize: vertical; }
+
+/* ---------------------------------------------------------------- vacío */
+.gds-empty { color: var(--gds-color-text-muted); font: var(--gds-font-body-2); }
+
+/* ---------------------------------------------------------------- disposición */
+.gds-stack { display: grid; gap: var(--gds-space-4); }
+.gds-stack--sm { gap: var(--gds-space-2); }
+.gds-stack--lg { gap: var(--gds-space-6); }
+.gds-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gds-space-2); }
+.gds-grid { display: grid; gap: var(--gds-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--gds-space-8) * 5)), 1fr)); }
