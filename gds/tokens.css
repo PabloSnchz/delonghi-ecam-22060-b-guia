@@ -1,0 +1,204 @@
+/* ==========================================================================
+   Gato Design System (GDS) — tokens v1.1.0 · variante «Café» (guía De'Longhi)
+   Copia de PabloSnchz/gw2-factory-dashboard/gds/tokens.css (DEC-010).
+   Cambios respecto del original: SOLO los primitivos (--gds-p-*), para que esta
+   web no tenga la identidad exacta de Gato Negro:
+     obsidiana → espresso (fondos cálidos) · niebla → crema (texto)
+     arcano → caramelo (acción) · se agrega el tema claro [data-tema="claro"].
+   Semánticos, escalas, tipografía y componentes quedan iguales al GDS.
+   Contraste WCAG 2.1 AA medido en ambos temas (ver README.md).
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------ 1. PRIMITIVOS (variante Café) */
+
+  /* Espresso — fondos y superficies */
+  --gds-p-obsidian-950: #14110F;
+  --gds-p-obsidian-900: #1E1A17;
+  --gds-p-obsidian-800: #29231F;
+  --gds-p-obsidian-700: #352E29;
+  --gds-p-obsidian-600: #463D36;
+  --gds-p-obsidian-400: #7D7166;
+
+  /* Crema — texto sobre la oscuridad */
+  --gds-p-mist-50:  #F7F2EC;
+  --gds-p-mist-200: #D9CFC4;
+  --gds-p-mist-400: #A39587;
+
+  /* Caramelo — acción e identidad */
+  --gds-p-arcane-300: #E3B583;
+  --gds-p-arcane-500: #C98A4B;
+  --gds-p-arcane-600: #A86F35;
+  --gds-p-arcane-700: #8E5A27;
+  --gds-p-arcane-800: #74481E;
+
+  /* Estados (iguales al GDS) */
+  --gds-p-jade-400:    #3CC48A;
+  --gds-p-jade-500:    #2FB67C;
+  --gds-p-amber-500:   #F2B94B;
+  --gds-p-crimson-300: #F47C7C;
+  --gds-p-crimson-400: #F06A6A;
+  --gds-p-crimson-500: #D94A4A;
+  --gds-p-crimson-600: #B83A3A;
+  --gds-p-astral-400:  #6EA3FF;
+  --gds-p-astral-500:  #4D8DFF;
+
+  --gds-p-white: #FFFFFF;
+  --gds-p-tint-rgb: 201, 138, 75; /* caramelo-500 para tintes */
+
+  /* ------------------------------------------------------------------ 2. SEMÁNTICOS — COLOR */
+  --gds-color-bg:              var(--gds-p-obsidian-950);
+  --gds-color-surface-1:       var(--gds-p-obsidian-900);
+  --gds-color-surface-2:       var(--gds-p-obsidian-800);
+  --gds-color-surface-3:       var(--gds-p-obsidian-700);
+  --gds-color-surface-overlay: rgba(8, 6, 5, 0.72);
+
+  --gds-color-fill-primary:         var(--gds-p-arcane-700);
+  --gds-color-fill-primary-hover:   var(--gds-p-arcane-600);
+  --gds-color-fill-primary-pressed: var(--gds-p-arcane-800);
+  --gds-color-fill-neutral:         var(--gds-p-obsidian-800);
+  --gds-color-fill-neutral-hover:   var(--gds-p-obsidian-700);
+  --gds-color-fill-danger:          var(--gds-p-crimson-600);
+  --gds-color-fill-success:         var(--gds-p-jade-500);
+  --gds-color-fill-warning:         var(--gds-p-amber-500);
+  --gds-color-fill-info:            var(--gds-p-astral-500);
+
+  --gds-color-tint-primary: rgba(var(--gds-p-tint-rgb), 0.14);
+  --gds-color-tint-success: rgba(47, 182, 124, 0.14);
+  --gds-color-tint-warning: rgba(242, 185, 75, 0.14);
+  --gds-color-tint-danger:  rgba(217, 74, 74, 0.16);
+  --gds-color-tint-info:    rgba(77, 141, 255, 0.14);
+
+  --gds-color-border-subtle:  var(--gds-p-obsidian-700);
+  --gds-color-border-default: var(--gds-p-obsidian-600);
+  --gds-color-border-control: var(--gds-p-obsidian-400);
+  --gds-color-border-accent:  var(--gds-p-arcane-500);
+  --gds-color-border-success: var(--gds-p-jade-500);
+  --gds-color-border-warning: var(--gds-p-amber-500);
+  --gds-color-border-danger:  var(--gds-p-crimson-500);
+  --gds-color-border-info:    var(--gds-p-astral-500);
+  --gds-color-focus:          var(--gds-p-arcane-300);
+
+  --gds-color-text-primary:    var(--gds-p-mist-50);
+  --gds-color-text-secondary:  var(--gds-p-mist-200);
+  --gds-color-text-muted:      var(--gds-p-mist-400);     /* NO usar sobre surface-3 */
+  --gds-color-text-on-primary: var(--gds-p-white);
+  --gds-color-text-on-danger:  var(--gds-p-white);
+  --gds-color-text-on-light:   var(--gds-p-obsidian-950);
+  --gds-color-text-accent:     var(--gds-p-arcane-300);
+  --gds-color-text-link:       var(--gds-p-arcane-300);
+  --gds-color-text-success:    var(--gds-p-jade-400);
+  --gds-color-text-warning:    var(--gds-p-amber-500);
+  --gds-color-text-danger:     var(--gds-p-crimson-300);
+  --gds-color-text-info:       var(--gds-p-astral-400);
+
+  --gds-color-icon-primary:   var(--gds-color-text-primary);
+  --gds-color-icon-secondary: var(--gds-color-text-secondary);
+  --gds-color-icon-muted:     var(--gds-color-text-muted);
+  --gds-color-icon-accent:    var(--gds-p-arcane-300);
+  --gds-color-icon-success:   var(--gds-p-jade-500);
+  --gds-color-icon-warning:   var(--gds-p-amber-500);
+  --gds-color-icon-danger:    var(--gds-p-crimson-400);
+  --gds-color-icon-info:      var(--gds-p-astral-400);
+
+  /* ------------------------------------------------------------------ ESPACIADO */
+  --gds-space-1: 4px;
+  --gds-space-2: 8px;
+  --gds-space-3: 12px;
+  --gds-space-4: 16px;
+  --gds-space-5: 24px;
+  --gds-space-6: 32px;
+  --gds-space-7: 48px;
+  --gds-space-8: 64px;
+  --gds-space-optical: 2px;
+
+  /* ------------------------------------------------------------------ TAMAÑOS */
+  --gds-size-icon-sm: 16px;
+  --gds-size-icon-md: 1.25em;
+  --gds-size-control: 16px;
+
+  /* ------------------------------------------------------------------ TIPOGRAFÍA */
+  --gds-font-family-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gds-font-family-mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --gds-font-headline-1: 700 2rem/2.5rem var(--gds-font-family-sans);
+  --gds-font-headline-2: 650 1.5rem/2rem var(--gds-font-family-sans);
+  --gds-font-title-1:    600 1.125rem/1.625rem var(--gds-font-family-sans);
+  --gds-font-title-2:    600 1rem/1.5rem var(--gds-font-family-sans);
+  --gds-font-body-1:     400 1rem/1.5rem var(--gds-font-family-sans);
+  --gds-font-body-2:     400 0.875rem/1.375rem var(--gds-font-family-sans);
+  --gds-font-label-1:    500 0.875rem/1.25rem var(--gds-font-family-sans);
+  --gds-font-label-2:    600 0.75rem/1rem var(--gds-font-family-sans);
+  --gds-font-caption:    400 0.75rem/1rem var(--gds-font-family-sans);
+  --gds-font-code:       400 0.8125rem/1.25rem var(--gds-font-family-mono);
+  --gds-tracking-label-2: 0.06em;
+
+  /* ------------------------------------------------------------------ FORMA, ELEVACIÓN, MOVIMIENTO */
+  --gds-radius-sm:   4px;
+  --gds-radius-md:   8px;
+  --gds-radius-lg:   12px;
+  --gds-radius-xl:   16px;
+  --gds-radius-full: 999px;
+
+  --gds-border-width:        1px;
+  --gds-border-width-strong: 2px;
+  --gds-border-width-thick:  3px;
+  --gds-focus-width:         2px;
+  --gds-focus-offset:        2px;
+
+  --gds-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --gds-elevation-2: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --gds-glow-arcane: 0 0 0 1px rgba(var(--gds-p-tint-rgb), 0.35), 0 8px 32px rgba(var(--gds-p-tint-rgb), 0.18);
+
+  --gds-motion-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
+  --gds-motion-base: 200ms cubic-bezier(0.2, 0, 0, 1);
+
+  --gds-target-min: 40px;
+  --gds-measure: 72ch;
+  --gds-z-sticky: 100;
+  --gds-z-overlay: 1000;
+
+  /* ------------------------------------------------------------------ 3. COMPONENTE */
+  --gds-button-height:    var(--gds-target-min);
+  --gds-button-height-sm: var(--gds-space-6);
+  --gds-card-padding:     var(--gds-space-5);
+  --gds-textarea-min:     calc(var(--gds-space-7) * 2);
+
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ TEMA CLARO (solo primitivos) */
+[data-tema="claro"] {
+  --gds-p-obsidian-950: #F7F2EC;  /* bg */
+  --gds-p-obsidian-900: #FFFDFA;  /* surface-1 */
+  --gds-p-obsidian-800: #EFE7DD;  /* surface-2 */
+  --gds-p-obsidian-700: #E4D8CA;  /* surface-3 / borde sutil */
+  --gds-p-obsidian-600: #CDBEAE;  /* borde */
+  --gds-p-obsidian-400: #8A7B6C;  /* borde de control */
+
+  --gds-p-mist-50:  #221B16;
+  --gds-p-mist-200: #4A3F37;
+  --gds-p-mist-400: #6B5E53;
+
+  --gds-p-arcane-300: #7A4A1D;    /* texto de acento y foco sobre claro */
+  --gds-p-arcane-500: #A86F35;    /* bordes de acento: >= 3:1 sobre claro */
+
+  --gds-p-jade-400:    #17663F;
+  --gds-p-amber-500:   #7A4E00;
+  --gds-p-crimson-300: #B3261E;
+  --gds-p-astral-400:  #2A5DB0;
+
+  --gds-color-surface-overlay: rgba(34, 27, 22, 0.45);
+  --gds-color-text-on-light: #FFFFFF;
+  --gds-elevation-1: 0 1px 2px rgba(60, 40, 20, 0.10);
+  --gds-elevation-2: 0 8px 24px rgba(60, 40, 20, 0.12);
+
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --gds-motion-fast: 0ms linear;
+    --gds-motion-base: 0ms linear;
+  }
+}
