@@ -1,751 +1,494 @@
 <!DOCTYPE html>
-<html lang="es-AR">
+<html lang="es-AR" data-tema="oscuro">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Guía De'Longhi ECAM 220.60.B — Magnifica Start</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De'Longhi Magnifica Start ECAM 220.60.B — Guía visual</title>
+<meta name="description" content="Guía visual en español de la cafetera De'Longhi Magnifica Start ECAM 220.60.B: partes, uso diario, programar dosis, limpieza, descalcificación, recetas y videos.">
 <link rel="stylesheet" href="gds/tokens.css">
-<link rel="stylesheet" href="gds/components.css">
 <style>
-  /* Tema claro alternativo — solo sobrescribe variables semánticas del GDS */
-  [data-tema="claro"] {
-    --gds-color-bg: #F4F6FA;
-    --gds-color-surface-1: #FFFFFF;
-    --gds-color-surface-2: #E9EDF1;
-    --gds-color-surface-3: #D1D5DB;
-    --gds-color-text-primary: #1F2937;
-    --gds-color-text-secondary: #4B5563;
-    --gds-color-text-muted: #6B7280;
-    --gds-color-border-default: #C9D0DA;
-    --gds-color-border-control: #8E96A3;
-    --gds-color-border-subtle: #E5E7EB;
-    --gds-color-surface-overlay: rgba(8, 9, 13, 0.30);
-  }
-  [data-tema="claro"] .gds-skip { background: var(--gds-color-fill-primary); color: var(--gds-color-text-on-primary); }
+/* ==========================================================================
+   Guía visual (infografía) — Gato Design System, variante «Café».
+   Solo tokens semánticos del GDS; los --info-* son tokens de componente
+   (nivel 3) para la infografía y apuntan siempre a tokens del GDS.
+   Escala fluida: el rem crece con el ancho, así en un ultrawide de 34"
+   (3440 px) el texto no queda chico y el contenido llena la pantalla.
+   ========================================================================== */
+:root {
+  --info-gap: clamp(16px, 1.1vw, 40px);
+  --info-pad: clamp(20px, 2.2vw, 72px);
+  --info-cafe: var(--gds-receta-cafe);
+  --info-leche: var(--gds-receta-leche);
+  --info-espuma: var(--gds-receta-espuma);
+  --info-hielo: var(--gds-receta-hielo);
+}
+html { font-size: clamp(15px, 0.32vw + 10px, 22px); scroll-behavior: smooth; scroll-padding-top: 6rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--gds-color-bg); color: var(--gds-color-text-primary);
+  font: var(--gds-font-body-1);
+}
+a { color: var(--gds-color-text-link); }
+:focus-visible { outline: var(--gds-focus-width) solid var(--gds-color-focus); outline-offset: var(--gds-focus-offset); }
+.saltar { position: absolute; left: -999px; top: 0; }
+.saltar:focus { left: var(--gds-space-4); top: var(--gds-space-4); z-index: var(--gds-z-overlay);
+  background: var(--gds-color-fill-primary); color: var(--gds-color-text-on-primary); padding: var(--gds-space-3) var(--gds-space-4); border-radius: var(--gds-radius-md); }
 
-  /* Layout ultrawide: aprovechar ancho completo */
-  .layout-ultrawide {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--gds-space-5);
-    padding: var(--gds-space-6) var(--gds-space-5);
-    max-width: none;
-  }
+/* ---------- Barra superior ---------- */
+.barra { position: sticky; top: 0; z-index: var(--gds-z-sticky); display: flex; align-items: center; gap: var(--info-gap);
+  padding: var(--gds-space-3) var(--info-pad); background: var(--gds-color-surface-1);
+  border-bottom: var(--gds-border-width) solid var(--gds-color-border-subtle); }
+.marca { display: flex; align-items: center; gap: var(--gds-space-3); font: var(--gds-font-title-1); white-space: nowrap; color: inherit; text-decoration: none; }
+.marca svg { width: 2.2rem; height: 2.2rem; }
+.nav { display: flex; gap: var(--gds-space-1); flex: 1; overflow-x: auto; scrollbar-width: none; }
+.nav a { font: var(--gds-font-label-1); color: var(--gds-color-text-secondary); text-decoration: none; white-space: nowrap;
+  padding: var(--gds-space-2) var(--gds-space-3); border-radius: var(--gds-radius-full); }
+.nav a:hover, .nav a[aria-current="true"] { background: var(--gds-color-tint-primary); color: var(--gds-color-text-primary); }
+.buscar { display: flex; align-items: center; gap: var(--gds-space-2); background: var(--gds-color-surface-1);
+  border: var(--gds-border-width) solid var(--gds-color-border-control); border-radius: var(--gds-radius-full); padding: 0 var(--gds-space-3); }
+.buscar input { background: none; border: 0; color: var(--gds-color-text-primary); font: var(--gds-font-body-2); width: 14rem; min-height: var(--gds-target-min); }
+.buscar input:focus { outline: none; }
+.buscar:focus-within { outline: var(--gds-focus-width) solid var(--gds-color-focus); }
+.btn { font: var(--gds-font-label-1); min-height: var(--gds-target-min); padding: 0 var(--gds-space-4); border-radius: var(--gds-radius-full);
+  border: var(--gds-border-width) solid var(--gds-color-border-control); background: var(--gds-color-fill-neutral); color: var(--gds-color-text-primary); cursor: pointer; }
+.btn:hover { background: var(--gds-color-fill-neutral-hover); }
+.aviso-busqueda { padding: var(--gds-space-3) var(--info-pad); font: var(--gds-font-body-2); color: var(--gds-color-text-secondary); }
 
-  /* Grid de 3 columnas para tarjetas */
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--gds-space-5);
-  }
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--gds-space-5);
-  }
-  .grid-4 {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--gds-space-4);
-  }
+/* ---------- Lienzo: bento a pantalla completa ---------- */
+main { padding: var(--info-pad); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--info-gap); }
+.bloque { grid-column: span 12; background: var(--gds-color-surface-1); border: var(--gds-border-width) solid var(--gds-color-border-default);
+  border-radius: var(--gds-radius-xl); padding: var(--info-pad); position: relative; overflow: hidden; }
+.bloque[hidden] { display: none; }
+@media (min-width: 1400px) {
+  .c-4 { grid-column: span 4; } .c-5 { grid-column: span 5; } .c-6 { grid-column: span 6; }
+  .c-7 { grid-column: span 7; } .c-8 { grid-column: span 8; }
+}
+@media (min-width: 2400px) {
+  .w-3 { grid-column: span 3; } .w-4 { grid-column: span 4; } .w-5 { grid-column: span 5; } .w-6 { grid-column: span 6; }
+  .w-7 { grid-column: span 7; } .w-8 { grid-column: span 8; } .w-9 { grid-column: span 9; }
+}
+.eyebrow { font: var(--gds-font-label-2); letter-spacing: var(--gds-tracking-label-2); text-transform: uppercase; color: var(--gds-color-text-accent); margin: 0 0 var(--gds-space-2); }
+h2 { font: var(--gds-font-headline-1); margin: 0 0 var(--gds-space-5); }
+h3 { font: var(--gds-font-title-1); margin: 0 0 var(--gds-space-2); }
+p { margin: 0 0 var(--gds-space-3); color: var(--gds-color-text-secondary); }
+.fuente { font: var(--gds-font-caption); color: var(--gds-color-text-muted); margin-top: var(--gds-space-4); }
+.comunidad { display: inline-flex; align-items: center; gap: var(--gds-space-1); font: var(--gds-font-label-2); letter-spacing: var(--gds-tracking-label-2);
+  text-transform: uppercase; color: var(--gds-color-text-info); background: var(--gds-color-tint-info); border-radius: var(--gds-radius-full);
+  padding: var(--gds-space-optical) var(--gds-space-3); vertical-align: middle; }
+mark { background: var(--gds-color-fill-warning); color: var(--gds-color-text-on-light); border-radius: var(--gds-radius-sm); padding: 0 var(--gds-space-optical); }
 
-  /* Tarjetas más visuales con icono grande */
-  .card-visual {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--gds-space-4);
-    align-items: start;
-    padding: var(--gds-space-5);
-  }
-  .card-visual__icon {
-    width: 48px;
-    height: 48px;
-    border-radius: var(--gds-radius-md);
-    background: var(--gds-color-tint-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-  }
-  .card-visual__icon svg {
-    width: 28px;
-    height: 28px;
-  }
+/* ---------- Héroe: esquema de la máquina + cifras ---------- */
+.heroe { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--info-gap); align-items: center;
+  background: radial-gradient(60% 90% at 20% 30%, var(--gds-color-tint-primary), transparent 70%), var(--gds-color-surface-1); }
+@media (min-width: 1100px) { .heroe { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.heroe h1 { font: var(--gds-font-headline-1); font-size: clamp(2rem, 2.6vw, 5rem); line-height: 1.05; margin: 0 0 var(--gds-space-3); }
+.heroe .bajada { font: var(--gds-font-title-1); color: var(--gds-color-text-secondary); max-width: 46ch; }
+.esquema { width: 100%; height: auto; max-height: 72vh; }
+.esquema .cuerpo { fill: var(--gds-color-surface-2); stroke: var(--gds-color-border-default); stroke-width: 3; }
+.esquema .detalle { fill: var(--gds-color-surface-3); stroke: var(--gds-color-border-default); stroke-width: 2; }
+.esquema .acento { fill: var(--gds-color-fill-primary); }
+.esquema .linea { stroke: var(--gds-color-border-accent); stroke-width: 2.5; fill: none; stroke-dasharray: 6 5; }
+.esquema .punto { fill: var(--gds-color-fill-primary); stroke: var(--gds-color-bg); stroke-width: 3; }
+.esquema .num { fill: var(--gds-color-text-on-primary); font: 700 20px var(--gds-font-family-sans); text-anchor: middle; dominant-baseline: central; }
+.esquema .rotulo { fill: var(--gds-color-text-primary); font: 600 19px var(--gds-font-family-sans); }
+.esquema .sub { fill: var(--gds-color-text-muted); font: 400 15px var(--gds-font-family-sans); }
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--gds-space-3); margin-top: var(--gds-space-6); }
+.cifra { background: var(--gds-color-surface-2); border-radius: var(--gds-radius-lg); padding: var(--gds-space-4); border-top: var(--gds-border-width-thick) solid var(--gds-color-border-accent); }
+.cifra b { display: block; font: var(--gds-font-headline-1); font-size: clamp(1.8rem, 1.9vw, 3.4rem); line-height: 1.1; color: var(--gds-color-text-accent); }
+.cifra span { font: var(--gds-font-label-1); color: var(--gds-color-text-secondary); }
 
-  /* Pasos numerados con icono grande */
-  .paso-grande {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--gds-space-4);
-    align-items: start;
-    padding: var(--gds-space-5);
-    background: var(--gds-color-surface-2);
-    border-radius: var(--gds-radius-lg);
-    border-left: var(--gds-border-width-thick) solid var(--gds-color-border-accent);
-  }
-  .paso-grande__num {
-    width: 40px;
-    height: 40px;
-    border-radius: var(--gds-radius-full);
-    background: var(--gds-color-fill-primary);
-    color: var(--gds-color-text-on-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font: var(--gds-font-title-1);
-    flex: none;
-  }
+/* ---------- Flujo horizontal con flechas ---------- */
+.flujo { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--gds-space-6); counter-reset: paso; }
+@media (max-width: 900px) { .flujo { grid-auto-flow: row; } }
+.flujo li { position: relative; background: var(--gds-color-surface-2); border-radius: var(--gds-radius-lg); padding: var(--gds-space-5) var(--gds-space-4) var(--gds-space-4); text-align: center; }
+.flujo li::before { counter-increment: paso; content: counter(paso); display: grid; place-items: center; width: 2.6rem; height: 2.6rem; margin: -2.6rem auto var(--gds-space-3);
+  border-radius: var(--gds-radius-full); background: var(--gds-color-fill-primary); color: var(--gds-color-text-on-primary); font: var(--gds-font-title-1); box-shadow: 0 0 0 6px var(--gds-color-surface-1); }
+.flujo li:not(:last-child)::after { content: "→"; position: absolute; right: calc(var(--gds-space-6) * -0.78); top: 50%; transform: translateY(-50%);
+  color: var(--gds-color-text-accent); font: var(--gds-font-headline-2); }
+@media (max-width: 900px) { .flujo li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: calc(var(--gds-space-6) * -0.9); transform: translateX(-50%); } }
+.flujo { margin-top: var(--gds-space-7); }
+.flujo .ico { width: 3rem; height: 3rem; color: var(--gds-color-icon-accent); }
+.flujo strong { display: block; font: var(--gds-font-title-2); margin: var(--gds-space-2) 0 var(--gds-space-1); }
+.flujo span { font: var(--gds-font-body-2); color: var(--gds-color-text-secondary); }
 
-  /* Infografía de recetas */
-  .receta-infografica {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    gap: var(--gds-space-3);
-    padding: var(--gds-space-5);
-    background: var(--gds-color-surface-1);
-    border: var(--gds-border-width) solid var(--gds-color-border-default);
-    border-radius: var(--gds-radius-lg);
-    text-align: center;
-  }
-  .receta-infografica__icono {
-    width: 56px;
-    height: 56px;
-    margin: 0 auto;
-    border-radius: var(--gds-radius-full);
-    background: var(--gds-color-tint-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .receta-infografica__icono svg {
-    width: 32px;
-    height: 32px;
-  }
+/* ---------- Tarjetas con ícono grande ---------- */
+.fichas { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--gds-space-4); }
+.ficha { background: var(--gds-color-surface-2); border-radius: var(--gds-radius-lg); padding: var(--gds-space-5); display: grid; grid-template-columns: auto 1fr; gap: var(--gds-space-4); align-items: start; }
+.ficha .ico { width: 3.2rem; height: 3.2rem; padding: var(--gds-space-2); border-radius: var(--gds-radius-lg); background: var(--gds-color-tint-primary); color: var(--gds-color-icon-accent); }
+.ficha.ok .ico { background: var(--gds-color-tint-success); color: var(--gds-color-icon-success); }
+.ficha.no .ico { background: var(--gds-color-tint-danger); color: var(--gds-color-icon-danger); }
+.ficha p { margin: 0; font: var(--gds-font-body-2); }
+.alerta { display: grid; grid-template-columns: auto 1fr; gap: var(--gds-space-4); background: var(--gds-color-tint-warning);
+  border-left: var(--gds-border-width-thick) solid var(--gds-color-border-warning); border-radius: var(--gds-radius-lg); padding: var(--gds-space-5); }
+.alerta .ico { width: 2.6rem; height: 2.6rem; color: var(--gds-color-icon-warning); }
+.alerta h3 { color: var(--gds-color-text-warning); }
+.alerta p { margin: 0; color: var(--gds-color-text-primary); }
 
-  /* Header amplio */
-  .header-ultrawide {
-    padding: var(--gds-space-6) var(--gds-space-5);
-    background: var(--gds-color-surface-1);
-    border-bottom: var(--gds-border-width) solid var(--gds-color-border-default);
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: var(--gds-space-5);
-    align-items: center;
-  }
+/* ---------- Calendario de mantenimiento ---------- */
+.escala { display: grid; grid-template-columns: minmax(10rem, 16rem) repeat(4, minmax(0, 1fr)); gap: var(--gds-space-2) 0; align-items: center; }
+.escala .cab { font: var(--gds-font-label-2); letter-spacing: var(--gds-tracking-label-2); text-transform: uppercase; color: var(--gds-color-text-muted); text-align: center; padding-bottom: var(--gds-space-2); border-bottom: var(--gds-border-width) solid var(--gds-color-border-subtle); }
+.escala .item { font: var(--gds-font-title-2); padding: var(--gds-space-3) var(--gds-space-3) var(--gds-space-3) 0; display: flex; gap: var(--gds-space-3); align-items: center; }
+.escala .item svg { width: 1.6rem; height: 1.6rem; color: var(--gds-color-icon-accent); flex: none; }
+.escala .celda { height: 3rem; border-left: var(--gds-border-width) dashed var(--gds-color-border-subtle); display: flex; align-items: center; justify-content: center; }
+.escala .marca-t { background: var(--gds-color-fill-primary); color: var(--gds-color-text-on-primary); font: var(--gds-font-label-1); border-radius: var(--gds-radius-full); padding: var(--gds-space-1) var(--gds-space-3); white-space: nowrap; }
+.escala .marca-t.c { background: var(--gds-color-tint-info); color: var(--gds-color-text-info); }
+@media (max-width: 900px) { .escala { grid-template-columns: 1fr; } .escala .cab, .escala .celda:empty { display: none; } .escala .celda { border: 0; justify-content: flex-start; height: auto; padding-bottom: var(--gds-space-3); } }
 
-  /* Nav sticky con buscador */
-  .nav-ultrawide {
-    position: sticky;
-    top: 0;
-    z-index: var(--gds-z-sticky);
-    background: var(--gds-color-surface-1);
-    border-bottom: var(--gds-border-width) solid var(--gds-color-border-default);
-    padding: var(--gds-space-3) var(--gds-space-5);
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    gap: var(--gds-space-4);
-    align-items: center;
-  }
+/* ---------- Recetas: tazas por capas ---------- */
+.tazas { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--gds-space-5); }
+.taza { text-align: center; background: var(--gds-color-surface-2); border-radius: var(--gds-radius-lg); padding: var(--gds-space-5) var(--gds-space-4); }
+.taza svg { width: min(100%, 11rem); height: auto; }
+.taza .vidrio { fill: none; stroke: var(--gds-color-text-secondary); stroke-width: 3; }
+.taza h3 { margin-top: var(--gds-space-3); }
+.taza .dosis { font: var(--gds-font-title-2); color: var(--gds-color-text-accent); }
+.taza p { font: var(--gds-font-body-2); margin: var(--gds-space-1) 0 0; }
+.leyenda { display: flex; flex-wrap: wrap; gap: var(--gds-space-4); margin: 0 0 var(--gds-space-5); padding: 0; list-style: none; font: var(--gds-font-label-1); color: var(--gds-color-text-secondary); }
+.leyenda li { display: flex; align-items: center; gap: var(--gds-space-2); }
+.leyenda i { width: 1rem; height: 1rem; border-radius: var(--gds-radius-sm); display: inline-block; border: var(--gds-border-width) solid var(--gds-color-border-default); }
 
-  /* Video item */
-  .video-item {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--gds-space-3);
-    padding: var(--gds-space-4);
-    background: var(--gds-color-surface-2);
-    border-radius: var(--gds-radius-md);
-    border-left: var(--gds-border-width-thick) solid var(--gds-color-border-info);
-  }
-  .video-item__icon {
-    width: 40px;
-    height: 40px;
-    border-radius: var(--gds-radius-full);
-    background: var(--gds-color-tint-info);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .video-item__icon svg {
-    width: 20px;
-    height: 20px;
-  }
+/* ---------- Videos ---------- */
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--gds-space-4); }
+.video { display: block; text-decoration: none; color: inherit; background: var(--gds-color-surface-2); border-radius: var(--gds-radius-lg); overflow: hidden;
+  border: var(--gds-border-width) solid var(--gds-color-border-subtle); transition: transform var(--gds-motion-base), border-color var(--gds-motion-base); }
+.video:hover { transform: translateY(-3px); border-color: var(--gds-color-border-accent); }
+.video .mini { position: relative; aspect-ratio: 16 / 9; background: var(--gds-color-surface-3); }
+.video img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video .play { position: absolute; inset: 0; display: grid; place-items: center; }
+.video .play span { width: 3.6rem; height: 3.6rem; border-radius: var(--gds-radius-full); background: var(--gds-color-fill-primary); color: var(--gds-color-text-on-primary);
+  display: grid; place-items: center; font-size: 1.4rem; box-shadow: var(--gds-elevation-2); }
+.video .txt { padding: var(--gds-space-4); }
+.video h3 { font: var(--gds-font-title-2); }
+.video p { margin: 0; font: var(--gds-font-body-2); }
 
-  /* Responsive: en pantallas más angostas, volver a 1 columna */
-  @media (max-width: 1200px) {
-    .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
-    .header-ultrawide { grid-template-columns: 1fr; }
-    .nav-ultrawide { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 768px) {
-    .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; }
-    .card-visual { grid-template-columns: 1fr; }
-    .paso-grande { grid-template-columns: 1fr; }
-  }
+footer { padding: 0 var(--info-pad) var(--info-pad); font: var(--gds-font-caption); color: var(--gds-color-text-muted); }
 </style>
 </head>
-<body class="gds">
-  <a href="#contenido" class="gds-skip">Saltar al contenido</a>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <!-- HEADER ULTRAWIDE -->
-  <header class="header-ultrawide">
-    <div style="display: flex; align-items: center; gap: var(--gds-space-3);">
-      <div style="width: var(--gds-size-avatar-lg); height: var(--gds-size-avatar-lg); border-radius: var(--gds-radius-full); background: var(--gds-color-border-accent); display: flex; align-items: center; justify-content: center; flex: none;">
-        <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 32px; height: 32px; color: var(--gds-color-text-on-primary);"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v4M12 18h.01"/></svg>
-      </div>
-      <div>
-        <h1 class="gds-headline-1" style="margin: 0;">De'Longhi ECAM 220.60.B</h1>
-        <p class="gds-body-2 gds-text-secondary" style="margin: 0;">Magnifica Start — Guía interactiva en español</p>
-      </div>
-    </div>
-    <div class="gds-callout gds-callout--info" style="max-width: none;">
-      <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-      <div>
-        <p class="gds-body-2 gds-text-secondary" style="margin: 0;"><strong>Fuente:</strong> manual oficial en español de De'Longhi Magnifica Start ECAM 220.60.B (PDF, págs. 22-25). Lo que no figura en el manual se marca como <em>Consejo de la comunidad</em>. Nada está inventado.</p>
-      </div>
-    </div>
-    <div class="gds-cluster" style="justify-content: flex-end;">
-      <button class="gds-button gds-button--ghost gds-button--sm" onclick="toggleTema()" id="btnTema" aria-label="Cambiar tema claro/oscuro">
-        <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" id="iconTema"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-      </button>
-    </div>
-  </header>
+<!-- Íconos (trazo, heredan color) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.2a8 8 0 1 0 11.4 0"/></symbol>
+    <symbol id="i-gota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></symbol>
+    <symbol id="i-taza" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></symbol>
+    <symbol id="i-boton" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01" stroke-linecap="round"/></symbol>
+    <symbol id="i-limpiar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3 21 10"/><path d="M12 5l7 7-7 7-7-7z"/><path d="M3 21h6"/></symbol>
+    <symbol id="i-engranaje" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+    <symbol id="i-leche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3h8v3l2 4v11H6V10l2-4z"/><path d="M6 13h12"/></symbol>
+    <symbol id="i-grano" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(30 12 12)"/><path d="M9 6c3 3 3 9 6 12"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  </defs>
+</svg>
 
-  <!-- NAV ULTRAWIDE -->
-  <nav class="nav-ultrawide">
-    <div class="gds-tabs" id="tabs">
-      <a href="#inicio" class="gds-tab" aria-current="page" onclick="seccion('inicio', event)">Inicio</a>
-      <a href="#uso" class="gds-tab" onclick="seccion('uso', event)">Uso diario</a>
-      <a href="#dosis" class="gds-tab" onclick="seccion('dosis', event)">Programar dosis</a>
-      <a href="#limpieza" class="gds-tab" onclick="seccion('limpieza', event)">Limpieza</a>
-      <a href="#descalcificacion" class="gds-tab" onclick="seccion('descalcificacion', event)">Descalcificación</a>
-      <a href="#recetas" class="gds-tab" onclick="seccion('recetas', event)">Recetas</a>
-      <a href="#tips" class="gds-tab" onclick="seccion('tips', event)">Tips</a>
-      <a href="#videos" class="gds-tab" onclick="seccion('videos', event)">Videos</a>
-    </div>
-    <div class="gds-field" style="max-width: 300px;">
-      <input type="text" id="buscador" class="gds-input" placeholder="Buscar en la guía…" oninput="buscar()" aria-label="Buscar en la guía">
-    </div>
-    <div class="gds-status gds-status--accent">
-      <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4v7h-7M20 11a8 8 0 1 0-2.3 5.7"/></svg>
-      <span>ECAM 220.60.B</span>
-    </div>
+<header class="barra">
+  <a class="marca" href="#inicio">
+    <svg viewBox="0 0 24 24" aria-hidden="true" style="color:var(--gds-color-icon-accent)"><use href="#i-taza"/></svg>
+    Magnifica Start
+  </a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#inicio">La máquina</a>
+    <a href="#uso">Uso diario</a>
+    <a href="#dosis">Programar dosis</a>
+    <a href="#mantenimiento">Mantenimiento</a>
+    <a href="#descalcificar">Descalcificar</a>
+    <a href="#recetas">Recetas</a>
+    <a href="#tips">Tips</a>
+    <a href="#videos">Videos</a>
   </nav>
+  <label class="buscar">
+    <svg width="18" height="18" aria-hidden="true" style="color:var(--gds-color-icon-muted)"><use href="#i-lupa"/></svg>
+    <span class="saltar">Buscar en la guía</span>
+    <input id="q" type="search" placeholder="Buscar: espuma, descalcificar…" autocomplete="off">
+  </label>
+  <button class="btn" id="tema" type="button" aria-pressed="false">Modo claro</button>
+</header>
+<div class="aviso-busqueda" id="estado" role="status" aria-live="polite" hidden></div>
 
-  <main id="contenido" class="layout-ultrawide">
+<main id="contenido">
 
-    <!-- INICIO -->
-    <section id="inicio" class="activa">
-      <h2 class="gds-headline-2" style="margin-bottom: var(--gds-space-4);">Bienvenida a tu guía</h2>
-      <div class="grid-2">
-        <div class="gds-card">
-          <div class="card-visual">
-            <div class="card-visual__icon">
-              <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-            </div>
-            <div>
-              <h3 class="gds-title-1" style="margin-bottom: var(--gds-space-2);">¿Qué podés hacer acá?</h3>
-              <ul class="gds-list">
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Reprogramar una sola receta sin resetear toda la cafetera</span></li>
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Limpiar y descalcificar siguiendo el manual oficial</span></li>
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Ver recetas y tips de la comunidad</span></li>
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4v7h-7M20 11a8 8 0 1 0-2.3 5.7"/></svg><span>Ver videos oficiales y tutoriales en español</span></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="gds-card">
-          <div class="card-visual">
-            <div class="card-visual__icon">
-              <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h10"/></svg>
-            </div>
-            <div>
-              <h3 class="gds-title-1" style="margin-bottom: var(--gds-space-2);">Datos del modelo</h3>
-              <table class="gds-table">
-                <thead>
-                  <tr><th>Especificación</th><th>Valor</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Tipo de producto</td><td>Cafetera superautomática</td></tr>
-                  <tr><td>Capacidad agua</td><td>1.8 L</td></tr>
-                  <tr><td>Capacidad granos</td><td>250 g</td></tr>
-                  <tr><td>Presión máxima</td><td>15 bar</td></tr>
-                  <tr><td>Molinillo</td><td>Sí (13 ajustes)</td></tr>
-                  <tr><td>Espumador</td><td>Sí</td></tr>
-                  <tr><td>Potencia</td><td>1450 W</td></tr>
-                </tbody>
-              </table>
-              <p class="gds-ref" style="margin-top: var(--gds-space-2);">Fuente: manual oficial, pág. 24</p>
-            </div>
-          </div>
-        </div>
+  <!-- ===================== HÉROE ===================== -->
+  <section class="bloque heroe" id="inicio" data-bloque>
+    <div>
+      <p class="eyebrow">De'Longhi · ECAM 220.60.B</p>
+      <h1>Tu Magnifica Start, de un vistazo</h1>
+      <p class="bajada">Partes, uso diario, mantenimiento y recetas en una sola pantalla. Lo que sale del manual oficial lleva su página; lo que viene de la experiencia de otros usuarios dice <span class="comunidad">Comunidad</span>.</p>
+      <div class="cifras">
+        <div class="cifra"><b>1,8 L</b><span>Depósito de agua</span></div>
+        <div class="cifra"><b>250 g</b><span>Contenedor de granos</span></div>
+        <div class="cifra"><b>15 bar</b><span>Presión máxima</span></div>
+        <div class="cifra"><b>13</b><span>Niveles de molienda</span></div>
+        <div class="cifra"><b>1450 W</b><span>Potencia</span></div>
       </div>
-    </section>
+      <p class="fuente">Fuente: manual oficial, pág. 24 · Esquema ilustrativo, no a escala.</p>
+    </div>
+    <svg class="esquema" viewBox="0 0 900 640" role="img" aria-labelledby="esq-t">
+      <title id="esq-t">Esquema de la cafetera con sus partes numeradas</title>
+      <rect class="cuerpo" x="300" y="60" width="300" height="520" rx="28"/>
+      <rect class="detalle" x="330" y="40" width="240" height="40" rx="14"/>
+      <rect class="detalle" x="325" y="110" width="250" height="70" rx="12"/>
+      <circle class="acento" cx="365" cy="145" r="12"/><circle class="detalle" cx="415" cy="145" r="12"/><circle class="detalle" cx="465" cy="145" r="12"/><circle class="detalle" cx="515" cy="145" r="12"/>
+      <rect class="detalle" x="395" y="230" width="110" height="46" rx="10"/>
+      <rect class="acento" x="420" y="276" width="14" height="22" rx="4"/><rect class="acento" x="466" y="276" width="14" height="22" rx="4"/>
+      <rect class="detalle" x="405" y="370" width="90" height="80" rx="10"/>
+      <rect class="detalle" x="320" y="500" width="260" height="56" rx="10"/>
+      <rect class="detalle" x="600" y="140" width="56" height="300" rx="14"/>
+      <path class="detalle" d="M300 230 h-30 v170 q0 18 -14 18 h-6" />
+      <path class="linea" d="M450 40 L450 14 L210 14"/>        <circle class="punto" cx="190" cy="14" r="17"/><text class="num" x="190" y="14">1</text>
+      <path class="linea" d="M325 145 L210 120"/>               <circle class="punto" cx="190" cy="120" r="17"/><text class="num" x="190" y="120">2</text>
+      <path class="linea" d="M395 253 L210 240"/>               <circle class="punto" cx="190" cy="240" r="17"/><text class="num" x="190" y="240">3</text>
+      <path class="linea" d="M250 400 L210 380"/>               <circle class="punto" cx="190" cy="380" r="17"/><text class="num" x="190" y="380">4</text>
+      <path class="linea" d="M320 528 L210 528"/>               <circle class="punto" cx="190" cy="528" r="17"/><text class="num" x="190" y="528">5</text>
+      <path class="linea" d="M656 290 L700 290"/>               <circle class="punto" cx="720" cy="290" r="17"/><text class="num" x="720" y="290">6</text>
+      <path class="linea" d="M570 60 L700 60"/>                 <circle class="punto" cx="720" cy="60" r="17"/><text class="num" x="720" y="60">7</text>
+      <text class="rotulo" x="20" y="20" >Granos</text><text class="sub" x="20" y="42">tapa superior</text>
+      <text class="rotulo" x="20" y="126">Panel</text><text class="sub" x="20" y="148">bebidas y encendido</text>
+      <text class="rotulo" x="20" y="246">Surtidor</text><text class="sub" x="20" y="268">altura regulable</text>
+      <text class="rotulo" x="20" y="386">Lanza de vapor</text><text class="sub" x="20" y="408">leche y agua caliente</text>
+      <text class="rotulo" x="20" y="534">Bandeja</text><text class="sub" x="20" y="556">y cajón de posos</text>
+      <text class="rotulo" x="750" y="296">Depósito</text><text class="sub" x="750" y="318">de agua 1,8 L</text>
+      <text class="rotulo" x="750" y="66">Molienda</text><text class="sub" x="750" y="88">selector en la tolva</text>
+    </svg>
+  </section>
 
-    <!-- USO DIARIO -->
-    <section id="uso">
-      <h2 class="gds-headline-2" style="margin-bottom: var(--gds-space-4);">Uso diario</h2>
-      <div class="grid-3">
-        <div class="gds-card">
-          <div class="card-visual">
-            <div class="card-visual__icon">
-              <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
-            </div>
-            <div>
-              <h3 class="gds-title-1">Encendido y apagado</h3>
-              <ul class="gds-list">
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Presioná el botón de encendido. La máquina hace autochequeo y enjuague automático.</span></li>
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Para apagarla, presioná el botón de encendido nuevamente.</span></li>
-              </ul>
-              <p class="gds-ref" style="margin-top: var(--gds-space-2);">Fuente: manual oficial, pág. 24</p>
-            </div>
-          </div>
-        </div>
-        <div class="gds-card">
-          <div class="card-visual">
-            <div class="card-visual__icon">
-              <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
-            </div>
-            <div>
-              <h3 class="gds-title-1">Agua y leche</h3>
-              <ul class="gds-list">
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Usá solo agua potable fresca. No uses agua con gas ni destilada.</span></li>
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h10"/></svg><span>La máquina acepta leche de vaca y bebidas de origen vegetal. No uses leche cruda.</span></li>
-              </ul>
-              <p class="gds-ref" style="margin-top: var(--gds-space-2);">Fuente: manual oficial, pág. 24</p>
-            </div>
-          </div>
-        </div>
-        <div class="gds-card">
-          <div class="card-visual">
-            <div class="card-visual__icon">
-              <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
-            </div>
-            <div>
-              <h3 class="gds-title-1">Primer uso</h3>
-              <ul class="gds-list">
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>En el primer uso, dispensá sin consumir: 5 cafés calientes, 3 vapores (si tiene lanza), 3 aguas calientes y 3 leches con jarra.</span></li>
-              </ul>
-              <p class="gds-ref" style="margin-top: var(--gds-space-2);">Fuente: manual oficial, pág. 25</p>
-            </div>
-          </div>
-        </div>
+  <!-- ===================== USO DIARIO ===================== -->
+  <section class="bloque w-5 c-7" id="uso" data-bloque>
+    <p class="eyebrow">Uso diario</p>
+    <h2>Un café, en cinco pasos</h2>
+    <ol class="flujo">
+      <li><svg class="ico"><use href="#i-power"/></svg><strong>Encendé</strong><span>Botón de encendido.</span></li>
+      <li><svg class="ico"><use href="#i-gota"/></svg><strong>Autoenjuague</strong><span>Se chequea y enjuaga sola.</span></li>
+      <li><svg class="ico"><use href="#i-taza"/></svg><strong>Poné la taza</strong><span>Bajo el surtidor.</span></li>
+      <li><svg class="ico"><use href="#i-boton"/></svg><strong>Elegí la bebida</strong><span>Una o dos tazas.</span></li>
+      <li><svg class="ico"><use href="#i-power"/></svg><strong>Apagá</strong><span>El mismo botón.</span></li>
+    </ol>
+    <p class="fuente">Fuente: manual oficial, pág. 24</p>
+  </section>
+
+  <section class="bloque w-4 c-5" id="agua" data-bloque>
+    <p class="eyebrow">Qué usar</p>
+    <h2>Agua y leche</h2>
+    <div class="fichas">
+      <div class="ficha ok"><svg class="ico"><use href="#i-check"/></svg><div><h3>Agua potable fresca</h3><p>Fría, del grifo o filtrada.</p></div></div>
+      <div class="ficha no"><svg class="ico"><use href="#i-x"/></svg><div><h3>Ni con gas ni destilada</h3><p>Necesita los minerales del agua común.</p></div></div>
+      <div class="ficha ok"><svg class="ico"><use href="#i-leche"/></svg><div><h3>Leche de vaca o vegetal</h3><p>Fría de la heladera espuma mejor.</p></div></div>
+      <div class="ficha no"><svg class="ico"><use href="#i-x"/></svg><div><h3>Leche cruda, no</h3><p>No la uses en el espumador.</p></div></div>
+    </div>
+    <p class="fuente">Fuente: manual oficial, pág. 24</p>
+  </section>
+
+  <section class="bloque w-3 c-6" id="primer-uso" data-bloque>
+    <p class="eyebrow">Primer uso</p>
+    <h2>Antes del primer café</h2>
+    <p>Dispensá y tirá, sin tomarlos:</p>
+    <div class="cifras" style="margin-top:var(--gds-space-4)">
+      <div class="cifra"><b>5</b><span>cafés calientes</span></div>
+      <div class="cifra"><b>3</b><span>vapores</span></div>
+      <div class="cifra"><b>3</b><span>aguas calientes</span></div>
+    </div>
+    <p class="fuente">Fuente: manual oficial, pág. 25</p>
+  </section>
+
+  <!-- ===================== PROGRAMAR DOSIS ===================== -->
+  <section class="bloque w-8 c-6" id="dosis" data-bloque>
+    <p class="eyebrow">Programar dosis <span class="comunidad">Comunidad</span></p>
+    <h2>Cambiá la cantidad de un solo botón</h2>
+    <p>No hace falta volver toda la cafetera a valores de fábrica.</p>
+    <ol class="flujo">
+      <li><svg class="ico"><use href="#i-taza"/></svg><strong>Taza vacía</strong><span>Bajo el surtidor.</span></li>
+      <li><svg class="ico"><use href="#i-boton"/></svg><strong>Mantené apretado</strong><span>El botón a cambiar.</span></li>
+      <li><svg class="ico"><use href="#i-gota"/></svg><strong>Soltá</strong><span>Cuando tenga lo que querés.</span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><strong>Guardado</strong><span>Queda como nuevo valor.</span></li>
+    </ol>
+    <p class="fuente">No figura en el manual oficial en español: es un consejo de otros usuarios. Mirá el video «Ajustar cantidad y temperatura» más abajo.</p>
+  </section>
+
+  <section class="bloque w-4 c-12" id="reset" data-bloque style="display:grid; align-content:center">
+    <div class="alerta">
+      <svg class="ico"><use href="#i-alerta"/></svg>
+      <div><h3>Desenchufar no es un reset</h3><p>Desconectar la cafetera no restablece valores de fábrica. Para cambiar una dosis usá el procedimiento de programar dosis.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== MANTENIMIENTO ===================== -->
+  <section class="bloque w-7 c-7" id="mantenimiento" data-bloque>
+    <p class="eyebrow">Mantenimiento</p>
+    <h2>Qué limpiar y cada cuánto</h2>
+    <div class="escala" role="table" aria-label="Frecuencia de limpieza">
+      <div role="row" style="display:contents">
+        <span role="columnheader"></span><span class="cab" role="columnheader">Cada uso</span><span class="cab" role="columnheader">Cada 3 días</span><span class="cab" role="columnheader">Cada 30 días</span><span class="cab" role="columnheader">Cuando avisa</span>
       </div>
-    </section>
-
-    <!-- PROGRAMAR DOSIS -->
-    <section id="dosis">
-      <h2 class="gds-headline-2" style="margin-bottom: var(--gds-space-4);">Programar una dosis (una taza / dos tazas)</h2>
-      <div class="gds-callout gds-callout--accent" style="margin-bottom: var(--gds-space-5);">
-        <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        <div>
-          <p class="gds-callout__title">Sí, se puede reprogramar una sola receta</h3>
-          <p class="gds-callout__body">No hace falta volver a valores de fábrica toda la cafetera para cambiar la dosis de un botón.</p>
-        </div>
+      <div role="row" style="display:contents">
+        <span class="item" role="rowheader"><svg><use href="#i-leche"/></svg>Espumador</span>
+        <span class="celda" role="cell"><span class="marca-t c">Paño húmedo y purga</span></span><span class="celda" role="cell"></span><span class="celda" role="cell"></span><span class="celda" role="cell"></span>
       </div>
-      <div class="grid-2">
-        <div class="gds-card">
-          <h3 class="gds-title-1" style="margin-bottom: var(--gds-space-4);">Pasos (Consejo de la comunidad)</h3>
-          <div style="display: grid; gap: var(--gds-space-4);">
-            <div class="paso-grande">
-              <div class="paso-grande__num">1</div>
-              <div>
-                <p class="gds-body-1" style="margin: 0;">Poné una taza vacía debajo del surtidor de café.</p>
-              </div>
-            </div>
-            <div class="paso-grande">
-              <div class="paso-grande__num">2</div>
-              <div>
-                <p class="gds-body-1" style="margin: 0;">Presioná y mantené presionado el botón de la dosis que querés cambiar.</p>
-              </div>
-            </div>
-            <div class="paso-grande">
-              <div class="paso-grande__num">3</div>
-              <div>
-                <p class="gds-body-1" style="margin: 0;">La máquina empezará a echar café. Soltá el botón cuando la taza tenga la cantidad que te guste.</p>
-              </div>
-            </div>
-            <div class="paso-grande">
-              <div class="paso-grande__num">4</div>
-              <div>
-                <p class="gds-body-1" style="margin: 0;">La cafetera guarda automáticamente esa cantidad como el nuevo valor.</p>
-              </div>
-            </div>
-          </div>
-          <p class="gds-caption gds-text-muted" style="margin-top: var(--gds-space-3);">Este procedimiento no está documentado en el manual oficial en español verificado. <strong>Consejo de la comunidad.</strong></p>
-        </div>
-        <div class="gds-card">
-          <h3 class="gds-title-1" style="margin-bottom: var(--gds-space-4);">Aviso importante</h3>
-          <div class="gds-callout gds-callout--warning">
-            <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v4M12 18h.01"/></svg>
-            <div>
-              <p class="gds-callout__title">No uses el "Método B: desenchufar"</h3>
-              <p class="gds-callout__body">Desenchufar la cafetera no es un reset de fábrica. No lo uses para restablecer valores.</p>
-            </div>
-          </div>
-        </div>
+      <div role="row" style="display:contents">
+        <span class="item" role="rowheader"><svg><use href="#i-gota"/></svg>Agua del depósito</span>
+        <span class="celda" role="cell"></span><span class="celda" role="cell"><span class="marca-t">Cambiala</span></span><span class="celda" role="cell"></span><span class="celda" role="cell"></span>
       </div>
-    </section>
-
-    <!-- LIMPIEZA -->
-    <section id="limpieza">
-      <h2 class="gds-headline-2" style="margin-bottom: var(--gds-space-4);">Limpieza y mantenimiento</h2>
-      <div class="grid-4">
-        <div class="gds-card">
-          <div class="card-visual">
-            <div class="card-visual__icon">
-              <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4v7h-7M20 11a8 8 0 1 0-2.3 5.7"/></svg>
-            </div>
-            <div>
-              <h3 class="gds-title-1">Depósito de agua</h3>
-              <ul class="gds-list">
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4v7h-7M20 11a8 8 0 1 0-2.3 5.7"/></svg><span>Limpialo cada 30 días.</span></li>
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4v7h-7M20 11a8 8 0 1 0-2.3 5.7"/></svg><span>Cambia el agua cada 3 días.</span></li>
-              </ul>
-              <p class="gds-ref" style="margin-top: var(--gds-space-2);">Fuente: manual oficial, pág. 25</p>
-            </div>
-          </div>
-        </div>
-        <div class="gds-card">
-          <div class="card-visual">
-            <div class="card-visual__icon">
-              <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h10"/></svg>
-            </div>
-            <div>
-              <h3 class="gds-title-1">Grupo infusor</h3>
-              <ul class="gds-list">
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h10"/></svg><span>Limpialo cada 30 días si es extraíble.</span></li>
-              </ul>
-              <p class="gds-ref" style="margin-top: var(--gds-space-2);">Fuente: manual oficial, pág. 25</p>
-            </div>
-          </div>
-        </div>
-        <div class="gds-card">
-          <div class="card-visual">
-            <div class="card-visual__icon">
-              <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-            </div>
-            <div>
-              <h3 class="gds-title-1">Jarra de leche</h3>
-              <ul class="gds-list">
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Desmontá y limpiá todos los componentes.</span></li>
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Guardá la jarra en la heladera máx. 2 días (caliente) o 1 día (fría).</span></li>
-              </ul>
-              <p class="gds-ref" style="margin-top: var(--gds-space-2);">Fuente: manual oficial, pág. 25</p>
-            </div>
-          </div>
-        </div>
-        <div class="gds-card">
-          <div class="card-visual">
-            <div class="card-visual__icon">
-              <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-            </div>
-            <div>
-              <h3 class="gds-title-1">Espumador de leche</h3>
-              <ul class="gds-list">
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Limpiá con paño húmedo después de espumar.</span></li>
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Consejo: purgá la boquilla antes y después.</span></li>
-              </ul>
-            </div>
-          </div>
-        </div>
+      <div role="row" style="display:contents">
+        <span class="item" role="rowheader"><svg><use href="#i-limpiar"/></svg>Depósito de agua</span>
+        <span class="celda" role="cell"></span><span class="celda" role="cell"></span><span class="celda" role="cell"><span class="marca-t">Lavalo</span></span><span class="celda" role="cell"></span>
       </div>
-    </section>
-
-    <!-- DESCALCIFICACIÓN -->
-    <section id="descalcificacion">
-      <h2 class="gds-headline-2" style="margin-bottom: var(--gds-space-4);">Descalcificación</h2>
-      <div class="grid-2">
-        <div class="gds-card">
-          <div class="card-visual">
-            <div class="card-visual__icon">
-              <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v4M12 18h.01"/></svg>
-            </div>
-            <div>
-              <h3 class="gds-title-1">Cómo se hace</h3>
-              <ul class="gds-list">
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Leé las advertencias del descalcificador y las indicaciones del envase.</span></li>
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Realizá la descalcificación según la frecuencia y los modos indicados en el manual o en la interfaz.</span></li>
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>El descalcificador puede dañar superficies delicadas. Si se derrama, enjuagá inmediatamente.</span></li>
-              </ul>
-              <p class="gds-ref" style="margin-top: var(--gds-space-2);">Fuente: manual oficial, pág. 25</p>
-            </div>
-          </div>
-        </div>
-        <div class="gds-card">
-          <div class="card-visual">
-            <div class="card-visual__icon">
-              <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v4M12 18h.01"/></svg>
-            </div>
-            <div>
-              <h3 class="gds-title-1">Usá solo descalcificador De'Longhi</h3>
-              <p class="gds-body-2 gds-text-secondary">El uso de descalcificantes no adecuados puede provocar defectos no cubiertos por la garantía.</p>
-            </div>
-          </div>
-        </div>
+      <div role="row" style="display:contents">
+        <span class="item" role="rowheader"><svg><use href="#i-engranaje"/></svg>Grupo infusor</span>
+        <span class="celda" role="cell"></span><span class="celda" role="cell"></span><span class="celda" role="cell"><span class="marca-t">Enjuagalo</span></span><span class="celda" role="cell"></span>
       </div>
-      <div class="gds-card" style="margin-top: var(--gds-space-4);">
-        <h3 class="gds-title-1" style="margin-bottom: var(--gds-space-3);">Frecuencia (Consejo de la comunidad)</h3>
-        <p class="gds-body-2 gds-text-secondary">Con agua dura se recomienda descalcificar una vez al mes; con agua blanda, una vez por trimestre. La máquina te avisará cuándo tocar.</p>
+      <div role="row" style="display:contents">
+        <span class="item" role="rowheader"><svg><use href="#i-calendario"/></svg>Descalcificación</span>
+        <span class="celda" role="cell"></span><span class="celda" role="cell"></span><span class="celda" role="cell"></span><span class="celda" role="cell"><span class="marca-t">Ver al lado</span></span>
       </div>
-    </section>
+    </div>
+    <p class="fuente">Fuente: manual oficial, pág. 25 · En celeste, <span class="comunidad">Comunidad</span>: purgar y pasar un paño al espumador después de cada uso.</p>
+  </section>
 
-    <!-- RECETAS -->
-    <section id="recetas">
-      <h2 class="gds-headline-2" style="margin-bottom: var(--gds-space-4);">Recetas sugeridas</h2>
-      <p class="gds-body-2 gds-text-secondary" style="margin-bottom: var(--gds-space-4);">Cantidades y molienda sugeridas. Ajustalas a tu gusto reprogramando los botones.</p>
-      <div class="grid-3">
-        <div class="receta-infografica">
-          <div class="receta-infografica__icono">
-            <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 32px; height: 32px;"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-          </div>
-          <div>
-            <h3 class="gds-title-1" style="margin-bottom: var(--gds-space-2);">Espresso</h3>
-            <p class="gds-body-2 gds-text-secondary" style="margin-bottom: var(--gds-space-2);">~40 ml · 1 taza</p>
-            <p class="gds-caption gds-text-muted">Molienda fina · intensidad alta</p>
-          </div>
-        </div>
-        <div class="receta-infografica">
-          <div class="receta-infografica__icono">
-            <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 32px; height: 32px;"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-          </div>
-          <div>
-            <h3 class="gds-title-1" style="margin-bottom: var(--gds-space-2);">Lungo</h3>
-            <p class="gds-body-2 gds-text-secondary" style="margin-bottom: var(--gds-space-2);">~80-110 ml · 2 tazas</p>
-            <p class="gds-caption gds-text-muted">Molienda media-fina · intensidad media</p>
-          </div>
-        </div>
-        <div class="receta-infografica">
-          <div class="receta-infografica__icono">
-            <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 32px; height: 32px;"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-          </div>
-          <div>
-            <h3 class="gds-title-1" style="margin-bottom: var(--gds-space-2);">Capuchino</h3>
-            <p class="gds-body-2 gds-text-secondary" style="margin-bottom: var(--gds-space-2);">Espresso + leche espumada</p>
-            <p class="gds-caption gds-text-muted">Leche fría para mejor espuma</p>
-          </div>
-        </div>
-        <div class="receta-infografica">
-          <div class="receta-infografica__icono">
-            <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 32px; height: 32px;"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-          </div>
-          <div>
-            <h3 class="gds-title-1" style="margin-bottom: var(--gds-space-2);">Latte</h3>
-            <p class="gds-body-2 gds-text-secondary" style="margin-bottom: var(--gds-space-2);">Espresso + leche caliente (1:1)</p>
-            <p class="gds-caption gds-text-muted">Molienda media · intensidad media</p>
-          </div>
-        </div>
-        <div class="receta-infografica">
-          <div class="receta-infografica__icono">
-            <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 32px; height: 32px;"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-          </div>
-          <div>
-            <h3 class="gds-title-1" style="margin-bottom: var(--gds-space-2);">Flat white</h3>
-            <p class="gds-body-2 gds-text-secondary" style="margin-bottom: var(--gds-space-2);">Doble espresso + leche con poca espuma</p>
-            <p class="gds-caption gds-text-muted">Molienda fina · intensidad alta</p>
-          </div>
-        </div>
-        <div class="receta-infografica">
-          <div class="receta-infografica__icono">
-            <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width: 32px; height: 32px;"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-          </div>
-          <div>
-            <h3 class="gds-title-1" style="margin-bottom: var(--gds-space-2);">Frapé</h3>
-            <p class="gds-body-2 gds-text-secondary" style="margin-bottom: var(--gds-space-2);">Café frío + hielo + leche (opcional)</p>
-            <p class="gds-caption gds-text-muted">Molienda media · intensidad media</p>
-          </div>
-        </div>
-      </div>
-      <p class="gds-caption gds-text-muted" style="margin-top: var(--gds-space-4);">Todas las recetas son Consejo de la comunidad. No están documentadas en el manual oficial verificado.</p>
-    </section>
+  <!-- ===================== DESCALCIFICAR ===================== -->
+  <section class="bloque w-5 c-5" id="descalcificar" data-bloque>
+    <p class="eyebrow">Descalcificación</p>
+    <h2>Cuando la máquina lo pida</h2>
+    <div class="fichas" style="grid-template-columns:1fr">
+      <div class="ficha"><svg class="ico"><use href="#i-alerta"/></svg><div><h3>Leé el envase primero</h3><p>Seguí las advertencias del descalcificador y lo que indique la máquina.</p></div></div>
+      <div class="ficha ok"><svg class="ico"><use href="#i-check"/></svg><div><h3>Solo descalcificador De'Longhi</h3><p>Otros productos pueden causar daños que la garantía no cubre.</p></div></div>
+      <div class="ficha no"><svg class="ico"><use href="#i-x"/></svg><div><h3>Si se derrama, enjuagá ya</h3><p>Puede dañar superficies delicadas.</p></div></div>
+    </div>
+    <p class="fuente">Fuente: manual oficial, pág. 25 · <span class="comunidad">Comunidad</span> con agua dura, una vez por mes; con agua blanda, cada tres meses.</p>
+  </section>
 
-    <!-- TIPS -->
-    <section id="tips">
-      <h2 class="gds-headline-2" style="margin-bottom: var(--gds-space-4);">Tips y consejos</h2>
-      <div class="grid-4">
-        <div class="gds-card">
-          <div class="card-visual">
-            <div class="card-visual__icon">
-              <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
-            </div>
-            <div>
-              <h3 class="gds-title-1">Agua</h3>
-              <ul class="gds-list">
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4v7h-7M20 11a8 8 0 1 0-2.3 5.7"/></svg><span>Usá agua fría del grifo. Filtrala si es muy dura.</span></li>
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4v7h-7M20 11a8 8 0 1 0-2.3 5.7"/></svg><span>No uses agua destilada: necesita minerales.</span></li>
-              </ul>
-              <p class="gds-caption gds-text-muted">Consejo de la comunidad</p>
-            </div>
-          </div>
-        </div>
-        <div class="gds-card">
-          <div class="card-visual">
-            <div class="card-visual__icon">
-              <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h10"/></svg>
-            </div>
-            <div>
-              <h3 class="gds-title-1">Molienda</h3>
-              <ul class="gds-list">
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4v7h-7M20 11a8 8 0 1 0-2.3 5.7"/></svg><span>El molido fino da sabor más fuerte; el grueso, más suave.</span></li>
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4v7h-7M20 11a8 8 0 1 0-2.3 5.7"/></svg><span>Usá solo granos de café tostados en la tolva.</span></li>
-              </ul>
-              <p class="gds-ref" style="margin-top: var(--gds-space-2);">Fuente: manual oficial, pág. 24</p>
-            </div>
-          </div>
-        </div>
-        <div class="gds-card">
-          <div class="card-visual">
-            <div class="card-visual__icon">
-              <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h10"/></svg>
-            </div>
-            <div>
-              <h3 class="gds-title-1">Grupo infusor</h3>
-              <ul class="gds-list">
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h10"/></svg><span>Limpialo cada 30 días si es extraíble.</span></li>
-              </ul>
-              <p class="gds-ref" style="margin-top: var(--gds-space-2);">Fuente: manual oficial, pág. 25</p>
-            </div>
-          </div>
-        </div>
-        <div class="gds-card">
-          <div class="card-visual">
-            <div class="card-visual__icon">
-              <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-            </div>
-            <div>
-              <h3 class="gds-title-1">Espumador de leche</h3>
-              <ul class="gds-list">
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Usá leche fría de la heladera para espumar mejor.</span></li>
-                <li><svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Purga la boquilla antes y después de usarla.</span></li>
-              </ul>
-              <p class="gds-caption gds-text-muted">Consejo de la comunidad</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <!-- ===================== RECETAS ===================== -->
+  <section class="bloque" id="recetas" data-bloque>
+    <p class="eyebrow">Recetas <span class="comunidad">Comunidad</span></p>
+    <h2>Qué lleva cada taza</h2>
+    <ul class="leyenda">
+      <li><i style="background:var(--info-cafe)"></i>Café</li>
+      <li><i style="background:var(--info-leche)"></i>Leche caliente</li>
+      <li><i style="background:var(--info-espuma)"></i>Espuma</li>
+      <li><i style="background:var(--info-hielo)"></i>Hielo</li>
+    </ul>
+    <div class="tazas" id="tazas"></div>
+    <p class="fuente">Cantidades orientativas de otros usuarios, no del manual. Ajustalas a tu gusto reprogramando los botones.</p>
+  </section>
 
-    <!-- VIDEOS -->
-    <section id="videos">
-      <h2 class="gds-headline-2" style="margin-bottom: var(--gds-space-4);">Videos útiles</h2>
-      <p class="gds-body-2 gds-text-secondary" style="margin-bottom: var(--gds-space-4);">Todos verificados: existen y son de la De'Longhi Magnifica Start o su familia, en español.</p>
-      <div class="grid-2">
-        <div class="video-item">
-          <div class="video-item__icon">
-            <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4v7h-7M20 11a8 8 0 1 0-2.3 5.7"/></svg>
-          </div>
-          <div>
-            <a href="https://www.youtube.com/watch?v=N_4OitjSYuc" class="gds-body-1" target="_blank">Delonghi Magnifica START TUTORIAL en Español</a>
-            <p class="gds-caption gds-text-muted">Tutorial completo: primer uso, limpieza, molienda y más.</p>
-          </div>
-        </div>
-        <div class="video-item">
-          <div class="video-item__icon">
-            <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
-          </div>
-          <div>
-            <a href="https://www.youtube.com/watch?v=LCSHLt2pUoI" class="gds-body-1" target="_blank">Cómo DESCALCIFICAR la Delonghi Magnifica Start — PASO A PASO</a>
-            <p class="gds-caption gds-text-muted">Descalcificación fácil en 5 minutos.</p>
-          </div>
-        </div>
-        <div class="video-item">
-          <div class="video-item__icon">
-            <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
-          </div>
-          <div>
-            <a href="https://www.youtube.com/watch?v=OMUPQTnLkfc" class="gds-body-1" target="_blank">Cómo DESCALCIFICAR Cafetera De'Longhi MAGNIFICA START</a>
-            <p class="gds-caption gds-text-muted">Tutorial de descalcificación.</p>
-          </div>
-        </div>
-        <div class="video-item">
-          <div class="video-item__icon">
-            <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
-          </div>
-          <div>
-            <a href="https://www.youtube.com/watch?v=xuThzRvt96k" class="gds-body-1" target="_blank">Magnifica Start — Ajustar intensidad del café, modificar cantidad, usar café premolido</a>
-            <p class="gds-caption gds-text-muted">Cómo ajustar molienda y longitud de café.</p>
-          </div>
-        </div>
-        <div class="video-item">
-          <div class="video-item__icon">
-            <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          </div>
-          <div>
-            <a href="https://www.youtube.com/watch?v=dd-5dTVpT1s" class="gds-body-1" target="_blank">Cómo AJUSTAR CANTIDAD y TEMPERATURA de las bebidas en la De'Longhi Magnifica Start</a>
-            <p class="gds-caption gds-text-muted">Paso a paso para dosis y temperatura.</p>
-          </div>
-        </div>
-        <div class="video-item">
-          <div class="video-item__icon">
-            <svg class="gds-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h10"/></svg>
-          </div>
-          <div>
-            <a href="https://www.youtube.com/watch?v=oHRlltmmCSA" class="gds-body-1" target="_blank">LIMPIEZA Y MANTENIMIENTO Delonghi Magnifica Start</a>
-            <p class="gds-caption gds-text-muted">Limpieza del grupo infusor y descalcificación paso a paso.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+  <!-- ===================== TIPS ===================== -->
+  <section class="bloque w-5 c-5" id="tips" data-bloque>
+    <p class="eyebrow">Tips</p>
+    <h2>Mejor sabor, menos problemas</h2>
+    <div class="fichas" style="grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr))">
+      <div class="ficha"><svg class="ico"><use href="#i-grano"/></svg><div><h3>Molienda</h3><p>Más fina, más intensa; más gruesa, más suave. Solo granos tostados en la tolva.</p></div></div>
+      <div class="ficha"><svg class="ico"><use href="#i-gota"/></svg><div><h3>Agua</h3><p>Si es muy dura, filtrala: alarga el tiempo entre descalcificaciones.</p></div></div>
+      <div class="ficha"><svg class="ico"><use href="#i-leche"/></svg><div><h3>Espuma</h3><p>Leche bien fría y purgá la lanza antes y después.</p></div></div>
+      <div class="ficha"><svg class="ico"><use href="#i-engranaje"/></svg><div><h3>Grupo infusor</h3><p>Enjuagado con agua, sin detergente, una vez por mes.</p></div></div>
+    </div>
+    <p class="fuente">Molienda: manual oficial, pág. 24 · Grupo infusor: pág. 25 · Agua y espuma: <span class="comunidad">Comunidad</span></p>
+  </section>
 
-  </main>
+  <!-- ===================== VIDEOS ===================== -->
+  <section class="bloque w-7 c-7" id="videos" data-bloque>
+    <p class="eyebrow">Videos en español</p>
+    <h2>Miralo paso a paso</h2>
+    <div class="videos" id="lista-videos"></div>
+  </section>
+</main>
 
-  <footer style="border-top: var(--gds-border-width) solid var(--gds-color-border-default); padding: var(--gds-space-6) var(--gds-space-5); margin-top: var(--gds-space-6); color: var(--gds-color-text-muted); font: var(--gds-font-caption); text-align: center;">
-    <p>Hecho por Shiruvana (local) para Pablo · De'Longhi ECAM 220.60.B · Consultá siempre el manual oficial antes de hacer mantenimiento.</p>
-    <p class="gds-ref">Repositorio: PabloSnchz/delonghi-ecam-22060-b-guia · Rama: main</p>
-  </footer>
+<footer>
+  Guía de uso personal, no oficial. Ante cualquier duda, el manual oficial de De'Longhi manda. · <a href="https://www.delonghi.com/es-es/s/ECAM220.60.B" target="_blank" rel="noopener">Página oficial del modelo</a>
+</footer>
 
-  <script src="gds/icons.js" type="module"></script>
-  <script>
-    const temas = ['oscuro', 'claro'];
-    let temaActual = localStorage.getItem('temaCafetera') || 'oscuro';
-    document.documentElement.setAttribute('data-tema', temaActual);
-    const btnTema = document.getElementById('btnTema');
-    const iconTema = document.getElementById('iconTema');
+<script>
+(() => {
+  // ---------- Recetas: proporciones de cada capa (de abajo hacia arriba, suman 1) ----------
+  const RECETAS = [
+    { nombre: 'Espresso', dosis: '~40 ml', nota: 'Molienda fina · intensidad alta', capas: [['cafe', 1]], llenado: 0.35, chica: true },
+    { nombre: 'Lungo', dosis: '80–110 ml', nota: 'Molienda media-fina · intensidad media', capas: [['cafe', 1]], llenado: 0.7, chica: true },
+    { nombre: 'Capuchino', dosis: '1/3 · 1/3 · 1/3', nota: 'Espresso, leche y espuma en partes iguales', capas: [['cafe', 1/3], ['leche', 1/3], ['espuma', 1/3]], llenado: 0.9 },
+    { nombre: 'Latte', dosis: 'Espresso + leche 1:1', nota: 'Molienda media · intensidad media', capas: [['cafe', 0.45], ['leche', 0.45], ['espuma', 0.1]], llenado: 0.9 },
+    { nombre: 'Flat white', dosis: 'Doble espresso + leche', nota: 'Poca espuma · intensidad alta', capas: [['cafe', 0.45], ['leche', 0.47], ['espuma', 0.08]], llenado: 0.85 },
+    { nombre: 'Frapé', dosis: 'Café frío + hielo', nota: 'Leche opcional · molienda media', capas: [['cafe', 0.4], ['hielo', 0.35], ['leche', 0.25]], llenado: 0.9, vaso: true },
+  ];
+  const COLOR = { cafe: 'var(--info-cafe)', leche: 'var(--info-leche)', espuma: 'var(--info-espuma)', hielo: 'var(--info-hielo)' };
 
-    function actualizarIconoTema() {
-      if (temaActual === 'claro') {
-        iconTema.innerHTML = '<circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M17.66 6.34l-1.41-1.41M20 12h2M4 12h2"/>';
-        btnTema.textContent = 'Modo oscuro';
-      } else {
-        iconTema.innerHTML = '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>';
-        btnTema.textContent = 'Modo claro';
-      }
+  function tazaSVG(r) {
+    const vaso = r.vaso, chica = r.chica;
+    const top = vaso ? 20 : chica ? 80 : 50, fondo = 170;
+    const alto = (fondo - top) * r.llenado;
+    let y = fondo, capas = '';
+    for (const [tipo, parte] of r.capas) {
+      const h = alto * parte; y -= h;
+      capas += `<rect x="0" y="${y.toFixed(1)}" width="180" height="${(h + 0.5).toFixed(1)}" style="fill:${COLOR[tipo]}"/>`;
+      if (tipo === 'hielo') for (let k = 0; k < 3; k++) capas += `<rect x="${55 + k * 28}" y="${(y + 6 + (k % 2) * 10).toFixed(1)}" width="20" height="18" rx="4" style="fill:none;stroke:var(--gds-color-text-secondary);stroke-width:2"/>`;
     }
-    actualizarIconoTema();
+    const forma = vaso
+      ? 'M45 15 L135 15 L128 172 Q127 180 118 180 L62 180 Q53 180 52 172 Z'
+      : chica ? 'M45 75 L135 75 L132 160 Q130 180 110 180 L70 180 Q50 180 48 160 Z'
+      : 'M30 45 L150 45 L144 155 Q140 180 115 180 L65 180 Q40 180 36 155 Z';
+    const asa = vaso ? '' : chica ? '<path class="vidrio" d="M134 95 q26 0 26 22 q0 22 -28 24"/>' : '<path class="vidrio" d="M148 70 q30 0 30 30 q0 30 -34 32"/>';
+    const id = 'c' + r.nombre.replace(/\W/g, '');
+    return `<svg viewBox="0 0 190 200" role="img" aria-label="${r.nombre}: ${r.capas.map(([t]) => t).join(', ')}">
+      <defs><clipPath id="${id}"><path d="${forma}"/></clipPath></defs>
+      <g clip-path="url(#${id})">${capas}</g>
+      <path class="vidrio" d="${forma}"/>${asa}
+      <ellipse cx="90" cy="192" rx="62" ry="6" style="fill:var(--gds-color-surface-3)"/>
+    </svg>`;
+  }
+  document.getElementById('tazas').innerHTML = RECETAS.map((r) =>
+    `<article class="taza">${tazaSVG(r)}<h3>${r.nombre}</h3><div class="dosis">${r.dosis}</div><p>${r.nota}</p></article>`).join('');
 
-    function toggleTema() {
-      temaActual = temaActual === 'oscuro' ? 'claro' : 'oscuro';
-      document.documentElement.setAttribute('data-tema', temaActual);
-      localStorage.setItem('temaCafetera', temaActual);
-      actualizarIconoTema();
-    }
+  // ---------- Videos (miniatura oficial de YouTube) ----------
+  const VIDEOS = [
+    ['N_4OitjSYuc', 'Magnifica Start: tutorial completo en español', 'Primer uso, limpieza, molienda y más.'],
+    ['dd-5dTVpT1s', 'Ajustar cantidad y temperatura', 'Paso a paso para la dosis y la temperatura.'],
+    ['xuThzRvt96k', 'Intensidad, cantidad y café molido', 'Cómo ajustar molienda y largo del café.'],
+    ['LCSHLt2pUoI', 'Descalcificar paso a paso', 'Descalcificación en unos 5 minutos.'],
+    ['OMUPQTnLkfc', 'Descalcificar la Magnifica Start', 'Otro tutorial del mismo proceso.'],
+    ['oHRlltmmCSA', 'Limpieza y mantenimiento', 'Grupo infusor y descalcificación.'],
+  ];
+  document.getElementById('lista-videos').innerHTML = VIDEOS.map(([id, t, d]) =>
+    `<a class="video" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">
+      <div class="mini"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><div class="play"><span aria-hidden="true">▶</span></div></div>
+      <div class="txt"><h3>${t}</h3><p>${d}</p></div></a>`).join('');
 
-    function seccion(id, ev) {
-      if (ev) ev.preventDefault();
-      document.querySelectorAll('main section').forEach(s => s.classList.remove('activa'));
-      document.getElementById(id).classList.add('activa');
-      document.querySelectorAll('nav .gds-tab').forEach(t => t.removeAttribute('aria-current'));
-      const tab = document.querySelector(`nav .gds-tab[href="#${id}"]`);
-      if (tab) tab.setAttribute('aria-current', 'page');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+  // ---------- Buscador (sin acentos; muestra solo los bloques que coinciden) ----------
+  const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const bloques = [...document.querySelectorAll('[data-bloque]')];
+  const original = new Map(bloques.map((b) => [b, b.innerHTML]));
+  const estado = document.getElementById('estado');
+  const q = document.getElementById('q');
+  function marcar(nodo, termino) {
+    const walker = document.createTreeWalker(nodo, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentNode.closest('svg, script') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const textos = []; while (walker.nextNode()) textos.push(walker.currentNode);
+    for (const t of textos) {
+      const i = norm(t.data).indexOf(termino); if (i < 0) continue;
+      const m = document.createElement('mark'); const resto = t.splitText(i); resto.splitText(termino.length);
+      m.textContent = resto.data; resto.replaceWith(m);
     }
+  }
+  function buscar() {
+    const termino = norm(q.value.trim());
+    bloques.forEach((b) => { b.innerHTML = original.get(b); b.hidden = false; });
+    if (termino.length < 2) { estado.hidden = true; return; }
+    let n = 0;
+    bloques.forEach((b) => { const ok = norm(b.textContent).includes(termino); b.hidden = !ok; if (ok) { n += 1; marcar(b, termino); } });
+    estado.hidden = false;
+    estado.textContent = n ? `${n} sección${n > 1 ? 'es' : ''} con «${q.value.trim()}». Esc para ver todo.` : `Nada con «${q.value.trim()}». Probá con otra palabra.`;
+  }
+  q.addEventListener('input', buscar);
+  q.addEventListener('keydown', (e) => { if (e.key === 'Escape') { q.value = ''; buscar(); } });
 
-    function buscar() {
-      const q = document.getElementById('buscador').value.toLowerCase();
-      document.querySelectorAll('main section').forEach(sec => {
-        const texto = sec.innerText.toLowerCase();
-        const coincide = texto.includes(q);
-        sec.style.display = coincide ? 'block' : 'none';
-        sec.classList.toggle('activa', coincide);
-      });
-      if (q === '') {
-        document.querySelectorAll('main section').forEach(sec => {
-          sec.style.display = 'block';
-          sec.classList.remove('activa');
-        });
-        document.getElementById('inicio').classList.add('activa');
-      }
-    }
-  </script>
+  // ---------- Tema claro / oscuro (recordado) ----------
+  const btn = document.getElementById('tema');
+  function aplicar(t) { document.documentElement.dataset.tema = t; btn.textContent = t === 'claro' ? 'Modo oscuro' : 'Modo claro'; btn.setAttribute('aria-pressed', String(t === 'claro')); }
+  aplicar(localStorage.getItem('delonghi-tema') || 'oscuro');
+  btn.addEventListener('click', () => { const t = document.documentElement.dataset.tema === 'claro' ? 'oscuro' : 'claro'; localStorage.setItem('delonghi-tema', t); aplicar(t); });
+
+  // ---------- Sección actual en la barra ----------
+  const links = [...document.querySelectorAll('.nav a')];
+  const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.setAttribute('aria-current', String(a.hash === '#' + e.target.id))); }), { rootMargin: '-40% 0px -55% 0px' });
+  links.forEach((a) => { const s = document.querySelector(a.hash); if (s) obs.observe(s); });
+})();
+</script>
 </body>
 </html>
